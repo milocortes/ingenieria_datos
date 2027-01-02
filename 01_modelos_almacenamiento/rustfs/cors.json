@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "allowedOrigins": ["*"],
+      "allowedMethods": ["GET", "HEAD", "PUT", "POST", "DELETE"],
+      "allowedHeaders": ["*"],
+      "exposeHeaders": ["ETag", "x-amz-request-id"],
+      "maxAgeSeconds": 3600
+    }
+  ]
+}

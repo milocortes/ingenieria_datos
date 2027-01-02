@@ -1,0 +1,2 @@
+volumes/data/.rustfs.sys/*
+volumes/logs/.rustfs.sys/*
