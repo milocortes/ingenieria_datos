@@ -1,0 +1,27 @@
+04_procesamiento_transformacion_calidad:
+  outputs:
+    dev:
+      type: duckdb
+      path: cepcan.duckdb
+      schema: main
+      threads: 1
+      secrets:
+        - type: iceberg
+          name: iceberg_token
+          client_id: spark
+          client_secret: 
+          oauth2_server_uri: "http://localhost:30080/realms/iceberg/protocol/openid-connect/token"
+          oauth2_scope: "lakekeeper"
+        - type: s3
+          key_id: 'rustfsadmin'
+          secret: 'rusffsadmin'
+          endpoint: 'http://localhost:8181'
+          url_style: path
+      extensions:
+        - httpfs
+    prod:
+      type: duckdb
+      path: prod.duckdb
+      threads: 4
+
+  target: dev
